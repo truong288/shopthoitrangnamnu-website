@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Fashion Shop</title>
+    <link rel="stylesheet" href="/css/admin.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>Fashion Shop</h2>
+            <span class="admin-role">Admin Panel</span>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <ul>
+                <li>
+                    <a href="#" class="nav-item active" data-section="dashboard">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Tổng quan</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-item" data-section="products">
+                        <i class="fas fa-box"></i>
+                        <span>Sản phẩm</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-item" data-section="orders">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>Đơn hàng</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-item" data-section="users">
+                        <i class="fas fa-users"></i>
+                        <span>Người dùng</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-item" data-section="admins">
+                        <i class="fas fa-user-shield"></i>
+                        <span>Quản trị viên</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav-item" data-section="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Cài đặt</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <div class="admin-info">
+                <div class="admin-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="admin-details">
+                    <span class="admin-name" id="adminName">Admin</span>
+                    <span class="admin-email" id="adminEmail">admin@email.com</span>
+                </div>
+            </div>
+            <button class="logout-btn" id="adminLogout">
+                <i class="fas fa-sign-out-alt"></i>
+                Đăng xuất
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="page-title" id="pageTitle">Tổng quan</h1>
+            </div>
+            
+            <div class="header-right">
+                <div class="header-actions">
+                    <button class="btn btn-primary" onclick="window.open('/', '_blank')">
+                        <i class="fas fa-external-link-alt"></i>
+                        Xem website
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="content" id="content">
+            <!-- Dashboard Section -->
+            <div class="section active" id="dashboard-section">
+                <!-- Period Filter -->
+                <div class="period-filter">
+                    <select id="periodSelect">
+                        <option value="7">7 ngày qua</option>
+                        <option value="30" selected>30 ngày qua</option>
+                        <option value="90">90 ngày qua</option>
+                    </select>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon revenue">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalRevenue">0đ</h3>
+                            <p>Tổng doanh thu</p>
+                            <span class="stat-change" id="revenueChange">+0%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon orders">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalOrders">0</h3>
+                            <p>Đơn hàng thành công</p>
+                            <span class="stat-change" id="ordersChange">+0%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon customers">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalCustomers">0</h3>
+                            <p>Khách hàng mới</p>
+                            <span class="stat-change" id="customersChange">+0%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon products">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalProducts">0</h3>
+                            <p>Tổng sản phẩm</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon shipping">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalShipping">0đ</h3>
+                            <p>Phí vận chuyển</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>Doanh thu theo ngày</h3>
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <h3>Đơn hàng theo ngày</h3>
+                        <canvas id="ordersChart"></canvas>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <h3>Sản phẩm bán chạy</h3>
+                        <div class="top-products" id="topProducts">
+                            <!-- Top products will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <h3>Phân bố danh mục</h3>
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <h3>Trạng thái đơn hàng</h3>
+                        <canvas id="orderStatusChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Section -->
+            <div class="section" id="products-section">
+                <div class="section-header">
+                    <h2>Quản lý sản phẩm</h2>
+                    <button class="btn btn-primary" id="addProductBtn">
+                        <i class="fas fa-plus"></i>
+                        Thêm sản phẩm
+                    </button>
+                </div>
+
+                <!-- Filters -->
+                <div class="filters">
+                    <input type="text" id="productSearch" placeholder="Tìm kiếm sản phẩm...">
+                    <select id="productCategoryFilter">
+                        <option value="">Tất cả danh mục</option>
+                        <option value="quan-ao-nam">Quần áo nam</option>
+                        <option value="quan-ao-nu">Quần áo nữ</option>
+                        <option value="phu-kien">Phụ kiện</option>
+                    </select>
+                    <select id="productStatusFilter">
+                        <option value="">Tất cả trạng thái</option>
+                        <option value="active">Hoạt động</option>
+                        <option value="inactive">Không hoạt động</option>
+                        <option value="out_of_stock">Hết hàng</option>
+                    </select>
+                    <button class="btn btn-secondary" id="clearProductFilters">Xóa bộ lọc</button>
+                </div>
+
+                <!-- Products Table -->
+                <div class="table-container">
+                    <table class="data-table" id="productsTable">
+                        <thead>
+                            <tr>
+                                <th>Hình ảnh</th>
+                                <th>Tên sản phẩm</th>
+                                <th>Danh mục</th>
+                                <th>Giá</th>
+                                <th>Tồn kho</th>
+                                <th>Trạng thái</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTableBody">
+                            <!-- Products will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination" id="productsPagination">
+                    <!-- Pagination will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Orders Section -->
+            <div class="section" id="orders-section">
+                <div class="section-header">
+                    <h2>Quản lý đơn hàng</h2>
+                    <button class="btn btn-primary" onclick="exportOrders()">
+                        <i class="fas fa-download"></i>
+                        Xuất Excel
+                    </button>
+                </div>
+
+                <!-- Filters -->
+                <div class="filters">
+                    <input type="text" id="orderSearch" placeholder="Tìm kiếm đơn hàng...">
+                    <select id="orderStatusFilter">
+                        <option value="">Tất cả trạng thái</option>
+                        <option value="pending">Chờ xử lý</option>
+                        <option value="confirmed">Đã xác nhận</option>
+                        <option value="processing">Đang xử lý</option>
+                        <option value="shipping">Đang giao</option>
+                        <option value="delivered">Đã giao</option>
+                        <option value="cancelled">Đã hủy</option>
+                    </select>
+                    <button class="btn btn-secondary" id="clearOrderFilters">Xóa bộ lọc</button>
+                </div>
+
+                <!-- Orders Table -->
+                <div class="table-container">
+                    <table class="data-table" id="ordersTable">
+                        <thead>
+                            <tr>
+                                <th>Mã đơn hàng</th>
+                                <th>Khách hàng</th>
+                                <th>Tổng tiền</th>
+                                <th>Trạng thái</th>
+                                <th>Ngày đặt</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody">
+                            <!-- Orders will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination" id="ordersPagination">
+                    <!-- Pagination will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Users Section -->
+            <div class="section" id="users-section">
+                <div class="section-header">
+                    <h2>Quản lý người dùng</h2>
+                    <button class="btn btn-primary" onclick="exportUsers()">
+                        <i class="fas fa-download"></i>
+                        Xuất Excel
+                    </button>
+                </div>
+
+                <!-- Filters -->
+                <div class="filters">
+                    <input type="text" id="userSearch" placeholder="Tìm kiếm người dùng...">
+                    <select id="userStatusFilter">
+                        <option value="">Tất cả trạng thái</option>
+                        <option value="active">Hoạt động</option>
+                        <option value="inactive">Không hoạt động</option>
+                    </select>
+                    <button class="btn btn-secondary" id="clearUserFilters">Xóa bộ lọc</button>
+                </div>
+
+                <!-- Users Table -->
+                <div class="table-container">
+                    <table class="data-table" id="usersTable">
+                        <thead>
+                            <tr>
+                                <th>Tên</th>
+                                <th>Email</th>
+                                <th>Số điện thoại</th>
+                                <th>Ngày đăng ký</th>
+                                <th>Trạng thái</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- Users will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination" id="usersPagination">
+                    <!-- Pagination will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Admins Section -->
+            <div class="section" id="admins-section">
+                <div class="section-header">
+                    <h2>Quản lý tài khoản admin</h2>
+                    <button class="btn btn-primary" id="addAdminBtn">
+                        <i class="fas fa-plus"></i>
+                        Thêm admin
+                    </button>
+                </div>
+
+                <!-- Admins Table -->
+                <div class="table-container">
+                    <table class="data-table" id="adminsTable">
+                        <thead>
+                            <tr>
+                                <th>Tên</th>
+                                <th>Email</th>
+                                <th>Vai trò</th>
+                                <th>Ngày tạo</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminsTableBody">
+                            <!-- Admins will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div class="section" id="settings-section">
+                <div class="section-header">
+                    <h2>Cài đặt hệ thống</h2>
+                </div>
+
+                <div class="settings-tabs">
+                    <button class="settings-tab active" data-tab="general">Cài đặt chung</button>
+                    <button class="settings-tab" data-tab="shipping">Phí vận chuyển</button>
+                    <button class="settings-tab" data-tab="bank">Thông tin ngân hàng</button>
+                    <button class="settings-tab" data-tab="banners">Banner</button>
+                    <button class="settings-tab" data-tab="categories">Danh mục</button>
+                </div>
+
+                <!-- General Settings -->
+                <div class="settings-content active" id="general-settings">
+                    <form id="generalSettingsForm">
+                        <div class="form-group">
+                            <label>Ngưỡng miễn phí vận chuyển (VND):</label>
+                            <input type="number" id="freeShippingThreshold" placeholder="500000">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Số điện thoại hỗ trợ:</label>
+                            <input type="text" id="supportPhone" placeholder="1900-xxxx">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Email hỗ trợ:</label>
+                            <input type="email" id="supportEmail" placeholder="support@fashionshop.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Địa chỉ:</label>
+                            <input type="text" id="supportAddress" placeholder="123 Nguyễn Trãi, Q1, TP.HCM">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Giờ làm việc:</label>
+                            <input type="text" id="workingHours" placeholder="8:00 - 22:00 (T2-CN)">
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Lưu cài đặt</button>
+                    </form>
+                </div>
+
+                <!-- Shipping Settings -->
+                <div class="settings-content" id="shipping-settings">
+                    <div class="shipping-header">
+                        <button class="btn btn-primary" id="addShippingBtn">
+                            <i class="fas fa-plus"></i>
+                            Thêm phí vận chuyển
+                        </button>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="data-table" id="shippingTable">
+                            <thead>
+                                <tr>
+                                    <th>Tỉnh/Thành phố</th>
+                                    <th>Phí vận chuyển (VND)</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="shippingTableBody">
+                                <!-- Shipping fees will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Bank Settings -->
+                <div class="settings-content" id="bank-settings">
+                    <form id="bankSettingsForm">
+                        <div class="form-group">
+                            <label>Tên ngân hàng:</label>
+                            <input type="text" id="bankName" placeholder="Vietcombank">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Số tài khoản:</label>
+                            <input type="text" id="accountNumber" placeholder="1234567890">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Tên chủ tài khoản:</label>
+                            <input type="text" id="accountName" placeholder="FASHION SHOP">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>QR Code:</label>
+                            <input type="file" id="qrCodeFile" accept="image/*">
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Lưu thông tin</button>
+                    </form>
+                </div>
+
+                <!-- Banner Settings -->
+                <div class="settings-content" id="banner-settings">
+                    <div class="banner-header">
+                        <input type="file" id="bannerFiles" multiple accept="image/*" style="display: none;">
+                        <button class="btn btn-primary" onclick="document.getElementById('bannerFiles').click()">
+                            <i class="fas fa-plus"></i>
+                            Thêm banner
+                        </button>
+                    </div>
+                    
+                    <div class="banners-grid" id="bannersGrid">
+                        <!-- Banners will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Category Settings -->
+                <div class="settings-content" id="category-settings">
+                    <div class="categories-list" id="categoriesList">
+                        <!-- Categories will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Login Modal (for admin access) -->
+    <div id="adminLoginModal" class="modal">
+        <div class="modal-content">
+            <h2>Đăng nhập Admin</h2>
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" id="adminLoginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Mật khẩu:</label>
+                    <input type="password" id="adminLoginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Đăng nhập</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content large">
+            <span class="close">&times;</span>
+            <h2 id="productModalTitle">Thêm sản phẩm</h2>
+            <form id="productForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Tên sản phẩm *:</label>
+                        <input type="text" id="productName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Danh mục *:</label>
+                        <select id="productCategory" required>
+                            <option value="">Chọn danh mục</option>
+                            <option value="quan-ao-nam">Quần áo nam</option>
+                            <option value="quan-ao-nu">Quần áo nữ</option>
+                            <option value="phu-kien">Phụ kiện</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Danh mục con:</label>
+                        <input type="text" id="productSubCategory" placeholder="Áo thun, Quần jean...">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Giá gốc *:</label>
+                        <input type="number" id="productOriginalPrice" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Giá khuyến mãi:</label>
+                        <input type="number" id="productSalePrice">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Số lượng *:</label>
+                        <input type="number" id="productStock" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Mô tả:</label>
+                    <textarea id="productDescription" rows="4"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Hình ảnh sản phẩm (tối đa 5 ảnh):</label>
+                    <input type="file" id="productImages" multiple accept="image/*" max="5">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Kích thước (phân cách bằng dấu phẩy):</label>
+                        <input type="text" id="productSizes" placeholder="S, M, L, XL">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Màu sắc (phân cách bằng dấu phẩy):</label>
+                        <input type="text" id="productColors" placeholder="Đỏ, Xanh, Trắng">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Tags (phân cách bằng dấu phẩy):</label>
+                    <input type="text" id="productTags" placeholder="thời trang, mới, hot">
+                </div>
+                
+                <div class="checkbox-group">
+                    <label>
+                        <input type="checkbox" id="productFeatured">
+                        Sản phẩm nổi bật
+                    </label>
+                    <label>
+                        <input type="checkbox" id="productOnSale">
+                        Sản phẩm sale
+                    </label>
+                    <label>
+                        <input type="checkbox" id="productComingSoon">
+                        Hàng sắp về
+                    </label>
+                </div>
+                
+                <div class="form-group">
+                    <label>Trạng thái:</label>
+                    <select id="productStatus">
+                        <option value="active">Hoạt động</option>
+                        <option value="inactive">Không hoạt động</option>
+                    </select>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Hủy</button>
+                    <button type="submit" class="btn btn-primary">Lưu sản phẩm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Detail Modal -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content large">
+            <span class="close">&times;</span>
+            <h2>Chi tiết đơn hàng</h2>
+            <div id="orderDetail">
+                <!-- Order detail will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Admin Modal -->
+    <div id="addAdminModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Thêm Admin</h2>
+            <form id="addAdminForm">
+                <div class="form-group">
+                    <label>Họ và tên *:</label>
+                    <input type="text" id="adminFullName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Email *:</label>
+                    <input type="email" id="adminEmail" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Mật khẩu *:</label>
+                    <input type="password" id="adminPassword" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Vai trò *:</label>
+                    <select id="adminRole" required>
+                        <option value="admin">Admin</option>
+                        <option value="super_admin">Super Admin</option>
+                    </select>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Hủy</button>
+                    <button type="submit" class="btn btn-primary">Thêm Admin</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/admin.js"></script>
+</body>
+</html>
